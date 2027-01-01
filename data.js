@@ -55,9 +55,9 @@ window.portfolioData = {
     { category: "Achievement", title: "Achievement entry", detail: "Add an achievement and its date when ready." }
   ],
   education: [
-    { level: "Bachelor of Engineering in Information Technology (4th year)", institution: "College of Science and Technology", years: "[add years]" },
-    { level: "Classes 9–12", institution: "Chhukha Central School", years: "[add years]" },
-    { level: "Classes 7–8", institution: "Dungna Lower Secondary School", years: "[add years]" },
-    { level: "Classes PP–6", institution: "Metakha Primary School", years: "[add years]" }
+    { level: "Bachelor of Engineering in Information Technology (4th year)", institution: "College of Science and Technology", years: "2023–2027" },
+    { level: "Classes 9–12", institution: "Chhukha Central School", years: "2019–2022" },
+    { level: "Classes 7–8", institution: "Dungna Lower Secondary School", years: "2017–2018" },
+    { level: "Classes PP–6", institution: "Metakha Primary School", years: "2010–2016" }
   ]
 };
