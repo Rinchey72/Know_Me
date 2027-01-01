@@ -32,15 +32,15 @@ data.interests.forEach((interest) => {
   interestGrid.append(card);
 });
 
-// Skill groups and their simple text tags
-const skillsGrid = document.querySelector("#skills-grid");
-data.skills.forEach((group) => {
-  const section = make("section", "skill-group");
-  section.append(make("h3", "", group.title));
+// Areas of interest grouped for a quick scan.
+const interestAreas = document.querySelector("#interest-areas");
+data.interestAreas.forEach((group) => {
+  const card = make("section", "interest-area-card");
+  card.append(make("h3", "", group.title));
   const tags = make("div", "tags");
-  group.items.forEach((skill) => tags.append(make("span", "tag", skill)));
-  section.append(tags);
-  skillsGrid.append(section);
+  group.items.forEach((item) => tags.append(make("span", "tag", item)));
+  card.append(tags);
+  interestAreas.append(card);
 });
 
 // Project cards. Change project links and copy in data.js.
@@ -91,6 +91,76 @@ data.education.forEach((entry) => {
   educationList.append(row);
 });
 
+// Technology board: brand marks come from Simple Icons, with text fallbacks.
+const iconSlugs = {
+  Python: "python", C: "c", Java: "openjdk", JavaScript: "javascript", TypeScript: "typescript",
+  HTML: "html5", CSS: "css3", JSON: "json", FastAPI: "fastapi", React: "react", Flutter: "flutter",
+  "Android Studio": "androidstudio", "Node.js": "nodedotjs", PostgreSQL: "postgresql", Firebase: "firebase",
+  Supabase: "supabase", MinIO: "minio", "VS Code": "visualstudiocode", Git: "git", GitHub: "github",
+  GitLab: "gitlab", Kubernetes: "kubernetes", Docker: "docker", "Packet Tracer": "cisco",
+  VirtualBox: "virtualbox", VMware: "vmware", GNS3: "gns3"
+};
+const iconColors = {
+  Python: "3776AB", C: "A8B9CC", Java: "E76F00", JavaScript: "F7DF1E", TypeScript: "3178C6",
+  HTML: "E34F26", CSS: "1572B6", JSON: "FFFFFF", FastAPI: "009688", React: "61DAFB", Flutter: "02569B",
+  "Android Studio": "3DDC84", "Node.js": "5FA04E", PostgreSQL: "4169E1", Firebase: "FFCA28", Supabase: "3FCF8E",
+  MinIO: "C72E49", "VS Code": "007ACC", Git: "F05032", GitHub: "FFFFFF", GitLab: "FC6D26",
+  Kubernetes: "326CE5", Docker: "2496ED", "Packet Tracer": "1BA0D7", VirtualBox: "183A61", VMware: "607078", GNS3: "4A9B3F"
+};
+const techStack = document.querySelector("#tech-stack");
+const techColumns = {
+  left: make("div", "tech-stack-column"),
+  right: make("div", "tech-stack-column")
+};
+data.techStack.forEach((group) => {
+  const card = make("section", "stack-category");
+  card.append(make("h4", "stack-category-title", group.title));
+  const items = make("div", "stack-items");
+  group.items.forEach((name) => {
+    const item = make("div", "stack-item");
+    item.title = name;
+    item.setAttribute("aria-label", name);
+    const logo = make("span", "stack-logo");
+    logo.setAttribute("aria-hidden", "true");
+    const slug = iconSlugs[name];
+    if (slug) {
+      const image = make("img", "stack-logo-image");
+      image.src = `https://cdn.simpleicons.org/${slug}/${iconColors[name] || "FFFFFF"}`;
+      image.alt = "";
+      image.loading = "lazy";
+      image.onerror = () => {
+        image.remove();
+        logo.append(make("span", "stack-logo-fallback", name === "Packet Tracer" ? "PT" : name.slice(0, 2).toUpperCase()));
+      };
+      logo.append(image);
+    } else {
+      logo.append(make("span", "stack-logo-fallback", name));
+    }
+    item.append(logo, make("span", "stack-name", name));
+    items.append(item);
+  });
+  card.append(items);
+  techColumns[group.column].append(card);
+});
+techStack.append(techColumns.left, techColumns.right);
+
+// Small pointer-driven 3D tilt; keyboard and reduced-motion users get a static card.
+if (matchMedia("(hover: hover) and (pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.querySelectorAll(".stack-category").forEach((card) => {
+    card.addEventListener("pointermove", (event) => {
+      const bounds = card.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+      const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+      card.style.setProperty("--tilt-x", `${(-y * 5).toFixed(2)}deg`);
+      card.style.setProperty("--tilt-y", `${(x * 6).toFixed(2)}deg`);
+    });
+    card.addEventListener("pointerleave", () => {
+      card.style.setProperty("--tilt-x", "0deg");
+      card.style.setProperty("--tilt-y", "0deg");
+    });
+  });
+}
+
 // Theme switch remembers the visitor's choice on this device.
 const themeButton = document.querySelector(".theme-toggle");
 const savedTheme = localStorage.getItem("portfolio-theme");
@@ -137,7 +207,7 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "Intersect
       }
     });
   }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
-  document.querySelectorAll(".section-heading, .about-story, .interest-card, .skill-group, .project-card, .experience-item, .education-item").forEach((element, index) => {
+  document.querySelectorAll(".section-heading, .about-story, .interest-card, .interest-area-card, .project-card, .experience-item, .education-item").forEach((element, index) => {
     element.classList.add("reveal");
     element.style.setProperty("--reveal-index", index % 4);
     revealObserver.observe(element);

@@ -33,10 +33,16 @@ window.portfolioData = {
     { icon: "↟", title: "Hiking & nature", text: "Finding perspective on trails and outdoors." },
     { icon: "☼", title: "Pilgrimage", text: "Making time for reflection and pilgrimage." }
   ],
-  skills: [
-    { title: "Programming and scripting", items: ["Java", "Python", "C", "JavaScript"] },
-    { title: "Markup and data formats", items: ["HTML", "YAML", "JSON"] },
-    { title: "Areas of interest", items: ["AI", "Machine Learning", "Agentic AI", "DevOps", "Automation", "Computer Networking", "System Administration", "Information Security", "IoT"] }
+  interestAreas: [
+    { title: "AI & machine intelligence", items: ["AI", "Machine Learning", "Agentic AI"] },
+    { title: "DevOps & automation", items: ["DevOps", "Automation"] },
+    { title: "Systems, security & connectivity", items: ["Computer Networking", "System Administration", "Information Security", "IoT"] }
+  ],
+  techStack: [
+    { column: "left", title: "Languages", items: ["Python", "C", "Java", "JavaScript", "TypeScript", "HTML", "CSS", "JSON"] },
+    { column: "left", title: "Frameworks & runtimes", items: ["FastAPI", "React", "Flutter", "Android Studio", "Node.js"] },
+    { column: "right", title: "Databases & storage", items: ["SQL", "PostgreSQL", "Firebase", "Supabase", "MinIO"] },
+    { column: "right", title: "Tools & infrastructure", items: ["VS Code", "Git", "GitHub", "GitLab", "Kubernetes", "Docker", "Packet Tracer", "VirtualBox", "VMware", "GNS3"] }
   ],
   projects: [
     { title: "Project one", description: "A short description of this project goes here. Replace this sample with a project you have built.", tools: ["Python", "Sample tool"], role: "Your role here", github: "https://github.com/Rinchey72", demo: "#contact" },
